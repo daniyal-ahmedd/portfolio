@@ -10,11 +10,16 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Outfit', 'Inter', sans-serif;
   }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
 }
 
 /* Custom Scrollbar Styles */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -22,7 +27,7 @@
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -34,7 +39,18 @@
   background: rgba(100, 116, 139, 0.5);
 }
 
-/* Subtle glow utility */
-.glow-effect {
-  box-shadow: 0 0 25px -5px rgba(56, 189, 248, 0.15);
+/* Pipeline Signal Flow Animations */
+@keyframes signalFlow {
+  0% {
+    stroke-dashoffset: 40;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
 }
+
+.animate-signal-flow {
+  stroke-dasharray: 6, 6;
+  animation: signalFlow 1.2s linear infinite;
+}
+

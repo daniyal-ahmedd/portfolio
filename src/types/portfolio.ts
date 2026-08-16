@@ -1,7 +1,7 @@
 export interface SocialLink {
   platform: string;
   url: string;
-  iconName: 'Github' | 'Linkedin' | 'Twitter' | 'Mail' | 'Globe';
+  iconName: 'Github' | 'Linkedin' | 'Mail';
 }
 
 export interface Bio {
@@ -25,23 +25,36 @@ export interface Experience {
   skills: string[];
 }
 
+export interface ProjectBenchmark {
+  label: string;
+  value: string;
+  detail?: string;
+}
+
+export interface ProjectCodeSnippet {
+  language: string;
+  filename: string;
+  code: string;
+}
+
 export interface Project {
   id: string;
   title: string;
   description: string;
   longDescription?: string;
-  category: 'Web' | 'AI/ML' | 'Mobile' | 'Tools';
+  category: 'Web' | 'AI/ML' | 'Mobile' | 'Tools' | 'Quant';
   technologies: string[];
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
-  image?: string;
+  architectureSteps?: string[];
+  benchmarks?: ProjectBenchmark[];
+  codeSnippet?: ProjectCodeSnippet;
 }
 
 export interface Skill {
   name: string;
   level?: 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
-  icon?: string;
 }
 
 export interface SkillCategory {
@@ -55,9 +68,46 @@ export interface ContactInfo {
   responseTime: string;
 }
 
+export interface PipelineNode {
+  id: string;
+  label: string;
+  sublabel?: string;
+  iconName: 'Activity' | 'Server' | 'Database' | 'Cpu' | 'Layers' | 'Smartphone' | 'Zap' | 'Brain' | 'Cloud';
+  status?: string;
+  latency?: string;
+  targetProjectId?: string;
+}
+
+export interface PipelineMode {
+  id: string;
+  title: string;
+  iconName: 'Zap' | 'Server' | 'Brain' | 'Smartphone';
+  badge: string;
+  tagline: string;
+  description: string;
+  colorTheme: 'emerald' | 'cyan' | 'purple' | 'amber';
+  nodes: PipelineNode[];
+  telemetry: {
+    latency: string;
+    throughput: string;
+    efficiency: string;
+    activeStatus: string;
+  };
+}
+
+export interface Education {
+  id: string;
+  degree: string;
+  institution: string;
+  period: string;
+  grade?: string;
+}
+
 export interface PortfolioData {
   bio: Bio;
+  pipelineModes: PipelineMode[];
   experiences: Experience[];
+  education: Education[];
   projects: Project[];
   skillCategories: SkillCategory[];
   contact: ContactInfo;

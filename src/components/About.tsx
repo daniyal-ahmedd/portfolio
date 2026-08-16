@@ -1,13 +1,14 @@
 import React from 'react';
 import { Briefcase, Calendar, MapPin, Sparkles, GraduationCap } from 'lucide-react';
-import { Bio, Experience } from '../types/portfolio';
+import { Bio, Experience, Education } from '../types/portfolio';
 
 interface AboutProps {
   bio: Bio;
   experiences: Experience[];
+  education: Education[];
 }
 
-export const About: React.FC<AboutProps> = ({ bio, experiences }) => {
+export const About: React.FC<AboutProps> = ({ bio, experiences, education }) => {
   return (
     <section id="about" className="py-20 border-t border-neutral-200/80 dark:border-neutral-800/80">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -39,48 +40,40 @@ export const About: React.FC<AboutProps> = ({ bio, experiences }) => {
             </div>
 
             {/* Education Card */}
-            <div className="space-y-4 pt-2">
-              <h3 className="text-xl font-semibold text-neutral-900 dark:text-white border-b border-neutral-200 dark:border-neutral-800 pb-3 flex items-center space-x-2">
-                <GraduationCap className="w-5 h-5 text-sky-500" />
-                <span>Education</span>
-              </h3>
+            {education && education.length > 0 && (
+              <div className="space-y-4 pt-2">
+                <h3 className="text-xl font-semibold text-neutral-900 dark:text-white border-b border-neutral-200 dark:border-neutral-800 pb-3 flex items-center space-x-2">
+                  <GraduationCap className="w-5 h-5 text-sky-500" />
+                  <span>Education</span>
+                </h3>
 
-              <div className="space-y-3">
-                <div className="p-4 rounded-xl bg-white dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 shadow-sm">
-                  <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-bold text-neutral-900 dark:text-white">
-                      BS in Computer Science (BSCS)
-                    </h4>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border border-sky-200/50 dark:border-sky-800/40">
-                      GPA 3.5
-                    </span>
-                  </div>
-                  <div className="text-xs text-neutral-600 dark:text-neutral-400 font-medium">
-                    Government College University (GCU), Lahore
-                  </div>
-                  <div className="text-xs text-neutral-400 dark:text-neutral-500 mt-1">
-                    2021 – 2025
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-xl bg-white dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 shadow-sm">
-                  <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-bold text-neutral-900 dark:text-white">
-                      Higher Secondary School Certificate
-                    </h4>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-800/40">
-                      Grade A+
-                    </span>
-                  </div>
-                  <div className="text-xs text-neutral-600 dark:text-neutral-400 font-medium">
-                    Crescent College, Lahore
-                  </div>
-                  <div className="text-xs text-neutral-400 dark:text-neutral-500 mt-1">
-                    2019 – 2021
-                  </div>
+                <div className="space-y-3">
+                  {education.map((edu) => (
+                    <div
+                      key={edu.id}
+                      className="p-4 rounded-xl bg-white dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 shadow-sm"
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <h4 className="text-sm font-bold text-neutral-900 dark:text-white">
+                          {edu.degree}
+                        </h4>
+                        {edu.grade && (
+                          <span className="text-xs font-semibold px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400 border border-sky-200/50 dark:border-sky-800/40">
+                            {edu.grade}
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-xs text-neutral-600 dark:text-neutral-400 font-medium">
+                        {edu.institution}
+                      </div>
+                      <div className="text-xs text-neutral-400 dark:text-neutral-500 mt-1">
+                        {edu.period}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Right Column: Experience Timeline */}

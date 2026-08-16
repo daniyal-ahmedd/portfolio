@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Sun, Moon, Menu, X, Terminal } from 'lucide-react';
+import { Sun, Moon, Menu, X, Activity } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { FSocietyIcon } from './FSocietyIcon';
 
 interface NavbarProps {
   name: string;
@@ -11,32 +12,37 @@ export const Navbar: React.FC<NavbarProps> = ({ name }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Experience', href: '#experience' },
+    { name: 'Architecture', href: '#hero' },
+    { name: 'About & Exp', href: '#about' },
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
     { name: 'Contact', href: '#contact' },
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full backdrop-blur-md bg-white/80 dark:bg-neutral-950/80 border-b border-neutral-200/80 dark:border-neutral-800/80 transition-colors duration-300">
+    <header className="sticky top-0 z-50 w-full backdrop-blur-md bg-white/85 dark:bg-neutral-950/85 border-b border-neutral-200/80 dark:border-neutral-800/80 transition-colors duration-300">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         
-        {/* Brand Logo */}
-        <a href="#hero" className="flex items-center space-x-2 text-neutral-900 dark:text-white font-bold text-lg tracking-tight hover:opacity-80 transition-opacity">
-          <div className="p-1.5 rounded-lg bg-neutral-900 text-white dark:bg-sky-500 dark:text-neutral-950">
-            <Terminal className="w-4 h-4" />
+        {/* Brand Logo & Telemetry Tag */}
+        <div className="flex items-center space-x-3">
+          <a href="#hero" className="flex items-center space-x-2.5 text-neutral-900 dark:text-white font-bold text-base tracking-tight hover:opacity-85 transition-opacity group">
+            <FSocietyIcon className="w-7 h-7 text-neutral-900 dark:text-sky-400 group-hover:scale-105 transition-transform" />
+            <span className="font-semibold tracking-tight">{name}</span>
+          </a>
+
+          <div className="hidden lg:inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <Activity className="w-3 h-3 animate-pulse" />
+            <span>SYS_ONLINE</span>
           </div>
-          <span>{name}</span>
-        </a>
+        </div>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center space-x-8">
+        <nav className="hidden md:flex items-center space-x-6">
           {navLinks.map(link => (
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors"
+              className="text-xs font-mono font-medium text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors uppercase tracking-wider"
             >
               {link.name}
             </a>
@@ -45,13 +51,13 @@ export const Navbar: React.FC<NavbarProps> = ({ name }) => {
           {/* Theme Switcher Button */}
           <button
             onClick={toggleTheme}
-            aria-label="Toggle dark mode"
+            aria-label={theme === 'dark' ? "Switch to light mode" : "Switch to dark mode"}
             className="p-2 rounded-full text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all focus:outline-none focus:ring-2 focus:ring-sky-500"
           >
             {theme === 'dark' ? (
-              <Sun className="w-5 h-5 text-amber-400" />
+              <Sun className="w-4 h-4 text-amber-400" />
             ) : (
-              <Moon className="w-5 h-5 text-neutral-700" />
+              <Moon className="w-4 h-4 text-neutral-700" />
             )}
           </button>
         </nav>
@@ -60,17 +66,18 @@ export const Navbar: React.FC<NavbarProps> = ({ name }) => {
         <div className="flex items-center md:hidden space-x-2">
           <button
             onClick={toggleTheme}
-            aria-label="Toggle dark mode"
+            aria-label={theme === 'dark' ? "Switch to light mode" : "Switch to dark mode"}
             className="p-2 rounded-full text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"
           >
-            {theme === 'dark' ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-neutral-700" />}
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-neutral-700" />}
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Open mobile menu"
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? "Close mobile menu" : "Open mobile menu"}
             className="p-2 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
@@ -83,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ name }) => {
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-base font-medium text-neutral-700 dark:text-neutral-300 hover:text-sky-500 dark:hover:text-sky-400 py-1"
+              className="block text-sm font-mono font-medium text-neutral-700 dark:text-neutral-300 hover:text-sky-500 dark:hover:text-sky-400 py-1 uppercase"
             >
               {link.name}
             </a>

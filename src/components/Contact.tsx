@@ -15,6 +15,7 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [mailtoUrl, setMailtoUrl] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -24,13 +25,19 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
     e.preventDefault();
     setLoading(true);
 
-    // Simulate standard client-side submission
+    const emailSubject = encodeURIComponent(formData.subject || 'Portfolio Inquiry');
+    const emailBody = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+    const link = `mailto:${contact.email}?subject=${emailSubject}&body=${emailBody}`;
+    setMailtoUrl(link);
+
+    // Launch email client and show confirmation
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setSubmitted(false), 5000);
-    }, 800);
+      window.location.href = link;
+    }, 400);
   };
 
   return (
@@ -98,12 +105,30 @@ export const Contact: React.FC<ContactProps> = ({ contact }) => {
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-7 bg-white dark:bg-neutral-900 p-6 sm:p-8 rounded-xl border border-neutral-200 dark:border-neutral-800 shadow-sm">
             {submitted ? (
-              <div className="py-12 text-center space-y-3">
+              <div role="alert" aria-live="polite" className="py-10 text-center space-y-4">
                 <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
-                <h3 className="text-xl font-bold text-neutral-900 dark:text-white">Message Sent Successfully!</h3>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                  Thank you for reaching out. I'll get back to you as soon as possible.
+                <h3 className="text-xl font-bold text-neutral-900 dark:text-white">Launching Email Client</h3>
+                <p className="text-sm text-neutral-600 dark:text-neutral-400 max-w-md mx-auto">
+                  Your message has been pre-formatted for direct delivery to <span className="font-semibold text-neutral-900 dark:text-white">{contact.email}</span>.
                 </p>
+                <div className="pt-2">
+                  <a
+                    href={mailtoUrl}
+                    className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-lg text-xs font-semibold bg-neutral-900 text-white dark:bg-sky-500 dark:text-neutral-950 hover:opacity-90 transition-opacity"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Open Email Client Manually</span>
+                  </a>
+                </div>
+                <button
+                  onClick={() => {
+                    setSubmitted(false);
+                    setFormData({ name: '', email: '', subject: '', message: '' });
+                  }}
+                  className="block mx-auto text-xs text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 underline pt-2"
+                >
+                  Send another message
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
